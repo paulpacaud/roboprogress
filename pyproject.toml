@@ -1,0 +1,32 @@
+[project]
+name = "roboprogress"
+version = "1.0.0"
+description = "RoboProgress: task-progress reward model for robotic manipulation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "torch>=2.4",
+    "torchvision",
+    "transformers>=4.57,<5",
+    "qwen-vl-utils==0.0.14",
+    "accelerate",
+    "huggingface_hub",
+    "safetensors",
+    "numpy",
+    "pillow",
+]
+
+[project.optional-dependencies]
+eval = ["datasets", "scipy"]
+demo = ["opencv-python-headless", "matplotlib"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["roboprogress*"]
+
+[tool.setuptools.package-data]
+roboprogress = ["assets/*"]
